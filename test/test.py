@@ -20,6 +20,15 @@ c = next(iter(a.cookies))
 ok(c.secure and c.path == '/anderer-ordner/' and c.has_nonstandard_attr('HttpOnly') and c.get_nonstandard_attr('SameSite') == 'Lax', 'Cookie: Secure, HttpOnly, Lax, Pfad der App')
 for pfad in ('app/config.php', 'app/kern.php', 'app/', 'app/datenschutz.md', 'app/views/start.php'):
     a.hole(pfad); ok(a.status == 403, pfad + ' ist gesperrt')
+def abruf_als(kennung, pfad=''):
+    try:
+        return urllib.request.urlopen(urllib.request.Request(BASIS + pfad, headers={'User-Agent': kennung})).status
+    except urllib.error.HTTPError as e:
+        return e.code
+for kennung in ('Mozilla/5.0 (compatible; ClaudeBot/1.0)', 'Claude-User/1.0', 'Mozilla/5.0 (compatible; gptbot/1.2)', 'ChatGPT-User/1.0', 'PerplexityBot/1.0'):
+    ok(abruf_als(kennung) == 403 and abruf_als(kennung, 'stil.css') == 403, f'KI-Dienst „{kennung}“ ist ausgesperrt')
+for kennung in ('Mozilla/5.0 (Linux; Android 16) Chrome/140.0 Mobile Safari/537.36', 'WhatsApp/2.23', 'facebookexternalhit/1.1'):
+    ok(abruf_als(kennung) == 200, f'„{kennung}“ kommt durch')
 class Nicht(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *x): return None
 try:

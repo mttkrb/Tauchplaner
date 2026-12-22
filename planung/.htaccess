@@ -3,6 +3,10 @@ DirectoryIndex index.php
 
 RewriteEngine On
 
+# KI-Dienste aussperren, soweit sie sich zu erkennen geben
+RewriteCond %{HTTP_USER_AGENT} (ClaudeBot|Claude-|anthropic-ai|GPTBot|ChatGPT-User|OAI-SearchBot|PerplexityBot|Perplexity-User|CCBot|Bytespider|Amazonbot|meta-externalagent|meta-externalfetcher|MistralAI-User|cohere-ai) [NC]
+RewriteRule ^ - [F,L]
+
 # app/ sperren (zusätzlich zu app/.htaccess)
 RewriteRule ^app(/|$) - [F,L]
 
