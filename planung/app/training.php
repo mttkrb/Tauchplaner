@@ -14,7 +14,7 @@ const TERMINE_JE_SEITE = 20;
 
 const SEITEN_TRAINER = ['training', 'training_archiv', 'verwalten', 'termin', 'termin_neu', 'termin_aendern', 'urlaub',
     'trainer', 'trainer_aendern', 'zeiten', 'zeit', 'farben', 'farbstil', 'csv', 'kalenderimport'];
-const AKTIONEN_TRAINER = ['ich', 'besetzen', 'freigeben', 'termin', 'termin_loeschen', 'urlaub', 'urlaub_loeschen',
+const AKTIONEN_TRAINER = ['ich', 'ansicht', 'besetzen', 'freigeben', 'termin', 'termin_loeschen', 'urlaub', 'urlaub_loeschen',
     'trainer', 'trainer_loeschen', 'zeit', 'zeit_loeschen', 'serie', 'farben', 'kalenderimport'];
 
 // ---------- Seiten ----------
@@ -85,6 +85,7 @@ function terminListe(bool $archiv): void
         'mehr' => count($termine) > TERMINE_JE_SEITE,
         'termine' => array_slice($termine, 0, TERMINE_JE_SEITE),
         'nr' => $nr,
+        'liste' => cookieLesen('ansicht') === 'liste',
         'ich' => meinTrainer(),
         'trainer' => trainerListe(true),
     ]);
@@ -388,6 +389,13 @@ function aktion_ich(): void
     $id = zahl($_POST, 'trainer_id');
     cookieSetzen('ich', $id ? (string) trainerHolen($id)['id'] : '');
     weiter(['s' => 'training']);
+}
+
+/** Merkt sich auf diesem Gerät, ob die Termine als Liste oder als Karten erscheinen. */
+function aktion_ansicht(): void
+{
+    cookieSetzen('ansicht', isset($_POST['liste']) ? 'liste' : '');
+    weiter(['s' => isset($_POST['archiv']) ? 'training_archiv' : 'training', 'seite' => max(1, zahl($_POST, 'seite'))]);
 }
 
 function aktion_besetzen(): void

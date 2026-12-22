@@ -13,3 +13,18 @@ document.querySelectorAll('[data-kopieren]').forEach((knopf) => {
     }
   });
 });
+
+// Nach „Ich übernehme“ bleibt der Termin an derselben Stelle auf dem Bildschirm.
+// Ohne JavaScript springt die Seite über den Anker zum Termin.
+document.querySelectorAll('.termin form').forEach((form) => {
+  form.addEventListener('submit', () => {
+    const termin = form.closest('.termin');
+    sessionStorage.setItem('stelle', JSON.stringify([termin.id, termin.getBoundingClientRect().top]));
+  });
+});
+window.addEventListener('load', () => {
+  const [id, oben] = JSON.parse(sessionStorage.getItem('stelle') || '[]');
+  sessionStorage.removeItem('stelle');
+  const termin = id && location.hash === '#' + id && document.getElementById(id);
+  if (termin) window.scrollBy(0, termin.getBoundingClientRect().top - oben);
+});

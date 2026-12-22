@@ -11,7 +11,9 @@
 <?php elseif (!$archiv): ?>
 <?= formular('ich', ['trainer_id' => 0]) ?><p>Du bist <strong><?= e($ich['name']) ?></strong>. <button class="alslink dunkel">Ändern</button></p></form>
 <?php endif ?>
-<?php if (!$termine): ?>
+<?php if ($termine): ?>
+<div class="umschalter"><?= formular('ansicht', ['seite' => $nr] + ($liste ? [] : ['liste' => 1]) + ($archiv ? ['archiv' => 1] : [])) ?><button class="knopf zweit"><?= $liste ? 'Als Karten anzeigen' : 'Als Liste anzeigen' ?></button></form></div>
+<?php else: ?>
 <p><?= $archiv ? 'Hier gibt es keine vergangenen Termine.' : 'Hier gibt es keine Termine.' ?></p>
 <?php if (!$archiv): ?>
 <p><a class="knopf" href="<?= e(url(['s' => 'zeiten'])) ?>">Termine erzeugen</a></p>

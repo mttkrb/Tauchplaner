@@ -63,7 +63,7 @@ Nach Ablauf der Frist löscht die App die Daten beim nächsten Aufräumen. Das l
 
 ## Cookies
 
-Die App setzt nur Cookies, die für ihre Funktion nötig sind. Sie merken sich deinen Namen und deine Anmeldung und schützen die Formulare. Sie bleiben höchstens 12 Monate auf deinem Gerät. Du kannst sie jederzeit im Browser löschen. Eine Einwilligung ist dafür nicht erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
+Die App setzt nur Cookies, die für ihre Funktion nötig sind. Sie merken sich deinen Namen, deine Anmeldung und die gewählte Ansicht und schützen die Formulare. Sie bleiben höchstens 12 Monate auf deinem Gerät. Du kannst sie jederzeit im Browser löschen. Eine Einwilligung ist dafür nicht erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
 
 ## Deine Rechte
 

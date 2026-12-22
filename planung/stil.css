@@ -170,6 +170,20 @@ h1.balken::after { content: none; }
 .person { display: block; font-weight: 600; }
 span.marker, em.marker { display: inline-block; padding: 0 .5rem; border-radius: 2px; font: 600 .875rem/1.6 Verdana, Geneva, sans-serif; }
 .leise { color: var(--leise); font-size: .875rem; }
+/* Listenansicht der Termine: nur auf breiten Bildschirmen, am Handy bleiben es Karten. */
+.umschalter { display: none; }
+@media (min-width: 60rem) {
+  .umschalter { display: block; margin-bottom: 1rem; }
+  .breit .spalte { max-width: 76rem; }
+  .breit .termin { display: grid; grid-template-columns: 21rem 1fr; grid-template-rows: 1fr; margin-bottom: .5rem; }
+  .breit .termin > * { grid-column: 1; }
+  .breit .termin > p { margin: .375rem 1rem; }
+  .breit .aufgaben { grid-column: 2; grid-row: 1 / span 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; }
+  .breit .aufgaben li { padding: .375rem .75rem; border-left: 1px solid var(--linie); }
+  .breit .aufgaben li + li { border-top: 0; }
+  .breit .aufgaben li { flex-wrap: wrap; gap: .25rem .75rem; }
+  .breit .aufgaben li > div { flex: 1 1 auto; }
+}
 .alslink.dunkel { color: var(--leise); font-size: 1rem; }
 .wer { margin-bottom: 1.5rem; }
 .haken { display: flex; align-items: center; min-height: 44px; gap: .75rem; }

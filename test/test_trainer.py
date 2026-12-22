@@ -22,7 +22,7 @@ g.sende('passwort', bereich='trainer', setup_code=CODE, passwort=TRAINER_PW); ok
 
 # ---------- Rechte ----------
 SEITEN = ['training', 'training_archiv', 'verwalten', 'termin&id=1', 'termin_neu', 'termin_aendern&id=1', 'urlaub', 'trainer', 'trainer_aendern&id=1', 'zeiten', 'zeit', 'farben', 'farbstil', 'csv', 'kalenderimport']
-AKTIONEN = ['ich', 'besetzen', 'freigeben', 'termin', 'termin_loeschen', 'urlaub', 'urlaub_loeschen', 'trainer', 'trainer_loeschen', 'zeit', 'zeit_loeschen', 'serie', 'farben', 'kalenderimport']
+AKTIONEN = ['ich', 'ansicht', 'besetzen', 'freigeben', 'termin', 'termin_loeschen', 'urlaub', 'urlaub_loeschen', 'trainer', 'trainer_loeschen', 'zeit', 'zeit_loeschen', 'serie', 'farben', 'kalenderimport']
 quelle = open('../planung/app/training.php', encoding='utf-8').read()
 liste = lambda name: re.findall(r"'(\w+)'", re.search(name + r' = \[(.*?)\];', quelle, re.S).group(1))
 ok(sorted(liste('SEITEN_TRAINER')) == sorted(s.split('&')[0] for s in SEITEN) and sorted(liste('AKTIONEN_TRAINER')) == sorted(AKTIONEN), 'Der Rechtetest kennt alle Seiten und Aktionen')
@@ -67,6 +67,10 @@ s = t.sende('besetzen', id=erster, aufgabe='geraet', trainer_id=B); ok('Änne Be
 t.sende('besetzen', id=erster, aufgabe='quatsch', trainer_id=B); ok(t.status == 422, 'Unbekannte Aufgabe wird abgelehnt')
 bid = sql(f'SELECT id FROM tp_besetzung WHERE trainer_id={B}')
 t.sende('freigeben', id=erster, besetzung_id=bid); ok(zaehle('tp_besetzung') == 1, 'Eintrag entfernen')
+
+s = t.sende('ansicht', liste=1, seite=1); ok('<body class="breit">' in s and 'Als Karten anzeigen' in s and 'class="breit"' in t.hole('?s=training_archiv'), 'Listenansicht einschalten, das Gerät merkt sie sich')
+ok('class="breit"' not in t.hole('?s=urlaub') and 'class="breit"' not in Geraet().hole(), 'Listenansicht gilt nur für die Termine')
+ok('class="breit"' not in t.sende('ansicht', seite=1) and 'Als Liste anzeigen' in t.hole('?s=training'), 'Zurück zu den Karten')
 
 # ---------- Urlaub ----------
 datum = sql(f'SELECT datum FROM tp_termin WHERE id={erster}')

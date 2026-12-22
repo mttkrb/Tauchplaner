@@ -16,7 +16,7 @@ $start = url($trainerbereich ? ['s' => 'training'] : []);
 <?php endif ?>
 <script src="<?= e(url()) ?>app.js?v=<?= filemtime(__DIR__ . '/../../app.js') ?>" defer></script>
 </head>
-<body>
+<body<?= empty($daten['liste']) ? '' : ' class="breit"' ?>>
 <header class="kopf">
   <div class="spalte">
     <a class="marke" href="<?= e($start) ?>"><?php if (is_file(__DIR__ . '/../../logo.png')): ?><img src="<?= e(url()) ?>logo.png" height="56" alt="<?= e(vereinName()) ?>"><?php else: ?><span><?= e(vereinName()) ?></span><?php endif ?><strong><?= $trainerbereich ? 'Trainerplanung' : 'Tauchtreffen' ?></strong></a>
