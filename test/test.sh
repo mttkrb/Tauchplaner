@@ -3,6 +3,7 @@
 # Aufruf: test/test.sh            testen und wieder abbauen
 #         test/test.sh behalten   danach unter http://localhost:8480/anderer-ordner/ weiterlaufen lassen
 set -eu
+export TZ=Europe/Berlin # wie die App, auch auf Rechnern in UTC
 cd "$(dirname "$0")"
 weg() { docker rm -f planer-test-web planer-test-db >/dev/null 2>&1 || true; docker network rm planer-test >/dev/null 2>&1 || true; }
 weg

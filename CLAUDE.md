@@ -145,6 +145,7 @@ Farbe nie als einziges Merkmal verwenden, Wochentag und „geschlossen“ immer 
   - Trainingstermine samt Besetzung: 12 Monate nach dem Termin
   - Urlaube: 3 Monate nach dem Ende
   - Versuchsbegrenzung: 24 Stunden, IP-Adresse nur als HMAC mit dem geheimen Schlüssel
+- Das Repository ist öffentlich, auch die gesamte Historie.
 - Keine echten Mitgliedernamen, Kontaktdaten oder Passwörter in Code, Testdaten oder Repository. Vereinsspezifisches gehört in `config.php`, `datenschutz.md`, `logo.png` oder `CLAUDE.local.md`, alle in `.gitignore`. Im Repository liegen nur die Vorlagen `*.beispiel.*`.
 
 ## Testen
