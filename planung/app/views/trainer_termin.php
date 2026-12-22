@@ -19,7 +19,7 @@
 <?php endif ?>
 <?php if (!$t['geschlossen']): ?>
 <?php if ($ich && !in_array($ich['id'], array_column($leute, 'trainer_id'), true)): ?>
-  <?= formular('besetzen', ['id' => $t['id'], 'aufgabe' => $aufgabe]) ?><button class="knopf">Ich übernehme</button></form>
+  <?= formular('besetzen', ['id' => $t['id'], 'aufgabe' => $aufgabe]) ?><button class="knopf"><?= $leute ? 'Dazu' : 'Ich übernehme' ?></button></form>
 <?php endif ?>
 <?php if ($trainer): ?>
   <details>

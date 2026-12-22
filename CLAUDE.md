@@ -104,8 +104,10 @@ Felder: Datum, Zeit, See, Treffpunkt, Tauchgangsart (Freitext, bisher z. B. „D
 Felder: Datum, Bad, Uhrzeit von/bis, Notiz, geschlossen ja/nein.
 
 - Drei Aufgaben je Termin: **Apnoe**, **Gerät**, **Ki/Ju**. Jeweils mehrere Personen möglich. Offene Aufgaben fallen auf.
-- „Ich übernehme“ antippen oder einen anderen Trainer aus der Liste eintragen, Einträge wieder entfernen
+- „Ich übernehme“ antippen oder einen anderen Trainer aus der Liste eintragen, Einträge wieder entfernen. Den eigenen Eintrag auch direkt in der Übersicht mit „Austragen“.
+- Ist eine Aufgabe schon besetzt, stehen dort statt „Ich übernehme“ zwei Knöpfe: „Ablösen“ ersetzt nach Rückfrage eine Person, „Dazu“ trägt zusätzlich ein
 - Terminübersicht umschaltbar zwischen Karten und Liste. Die Liste zeigt je Termin eine Zeile mit den drei Aufgaben und ihren Knöpfen nebeneinander, nur ab 60rem Breite. Schmaler bleiben es Karten. Die Wahl merkt sich das Gerät per Cookie.
+- Die Terminübersicht aktualisiert sich alle 30 Sekunden selbst, solange sie sichtbar ist (`app.js`, holt dieselbe Seite und tauscht nur die Termine)
 - Urlaub als Zeitraum statt einzelner Kreuze, sichtbar an den betroffenen Terminen. Keinen Grund abfragen.
 - Trainingszeiten sind Daten, kein Code: Wochentag, Bad, Uhrzeit von/bis, gültig von/bis, im Trainerbereich pflegbar. Mehrere Zeiträume je Wochentag sind möglich.
 - Serientermine: Aus den Trainingszeiten entstehen für einen gewählten Zeitraum die einzelnen Termine. Vorhandene Termine werden nicht doppelt angelegt. Spätere Änderungen an den Trainingszeiten gelten nur für neu erzeugte Termine, einzelne Termine bleiben von Hand änderbar. Überschneidet sich ein neuer Termin im selben Bad mit einem vorhandenen, bleibt der vorhandene.

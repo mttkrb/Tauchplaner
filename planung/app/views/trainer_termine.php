@@ -19,6 +19,7 @@
 <p><a class="knopf" href="<?= e(url(['s' => 'zeiten'])) ?>">Termine erzeugen</a></p>
 <?php endif ?>
 <?php endif ?>
+<div<?= $archiv ? '' : ' data-aktuell' ?>>
 <?php foreach ($termine as $t): ?>
 <article class="termin" id="t<?= $t['id'] ?>">
   <h2 class="balken <?= farbKlasse($t) ?>"><a href="<?= e(url(['s' => 'termin', 'id' => $t['id']])) ?>"><?= e(datumLang($t['datum'])) ?><br>
@@ -30,7 +31,7 @@
   <ul class="aufgaben">
 <?php foreach (AUFGABEN as $aufgabe => $text): $leute = $t['besetzung'][$aufgabe]; ?>
     <li>
-      <div><span class="aufgabe"><?= e($text) ?></span>
+      <div class="wer-macht"><span class="aufgabe"><?= e($text) ?></span>
 <?php if (!$leute): ?>
         <span class="marker <?= $archiv ? 'blau' : 'rot' ?>"><?= $archiv ? 'Nicht besetzt' : 'Offen' ?></span>
 <?php endif ?>
@@ -38,7 +39,15 @@
         <span class="person"><?= e($b['name']) ?><?php if (isset($t['urlaub'][$b['trainer_id']])): ?> <em class="marker gelb">Urlaub</em><?php endif ?></span>
 <?php endforeach ?>
       </div>
-<?php if (!$archiv && $ich && !in_array($ich['id'], array_column($leute, 'trainer_id'), true)): ?>
+<?php $meins = $ich ? array_column($leute, 'id', 'trainer_id')[$ich['id']] ?? 0 : 0; ?>
+<?php if (!$archiv && $meins): ?>
+      <?= formular('freigeben', ['id' => $t['id'], 'besetzung_id' => $meins, 'seite' => $nr]) ?><button class="knopf zweit" aria-label="Austragen bei <?= e($text) ?>">Austragen</button></form>
+<?php elseif (!$archiv && $ich && $leute): ?>
+      <div class="knoepfe">
+        <?= formular('abloesen', ['id' => $t['id'], 'aufgabe' => $aufgabe, 'seite' => $nr]) ?><button class="knopf zweit" aria-label="Ablösen bei <?= e($text) ?>">Ablösen</button></form>
+        <?= formular('besetzen', ['id' => $t['id'], 'aufgabe' => $aufgabe, 'seite' => $nr]) ?><button class="knopf zweit" aria-label="Dazu eintragen bei <?= e($text) ?>">Dazu</button></form>
+      </div>
+<?php elseif (!$archiv && $ich): ?>
       <?= formular('besetzen', ['id' => $t['id'], 'aufgabe' => $aufgabe, 'seite' => $nr]) ?><button class="knopf zweit" aria-label="Ich übernehme <?= e($text) ?>">Ich übernehme</button></form>
 <?php endif ?>
     </li>
@@ -50,6 +59,7 @@
 <?php endif ?>
 </article>
 <?php endforeach ?>
+</div>
 <div class="reihe">
 <?php $s = $archiv ? 'training_archiv' : 'training'; ?>
 <?php if ($nr > 1): ?>

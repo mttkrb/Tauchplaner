@@ -14,7 +14,7 @@ const TERMINE_JE_SEITE = 20;
 
 const SEITEN_TRAINER = ['training', 'training_archiv', 'verwalten', 'termin', 'termin_neu', 'termin_aendern', 'urlaub',
     'trainer', 'trainer_aendern', 'zeiten', 'zeit', 'farben', 'farbstil', 'csv', 'kalenderimport'];
-const AKTIONEN_TRAINER = ['ich', 'ansicht', 'besetzen', 'freigeben', 'termin', 'termin_loeschen', 'urlaub', 'urlaub_loeschen',
+const AKTIONEN_TRAINER = ['ich', 'ansicht', 'besetzen', 'abloesen', 'freigeben', 'termin', 'termin_loeschen', 'urlaub', 'urlaub_loeschen',
     'trainer', 'trainer_loeschen', 'zeit', 'zeit_loeschen', 'serie', 'farben', 'kalenderimport'];
 
 // ---------- Seiten ----------
@@ -408,6 +408,29 @@ function aktion_besetzen(): void
         return;
     }
     abfrage('INSERT INTO tp_besetzung (termin_id, trainer_id, aufgabe) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE id = id', [$t['id'], $trainer['id'], $aufgabe]);
+    zurueckZumTermin($t['id'], 'besetzt');
+}
+
+/** Erst nachfragen, wer abgelöst wird. Entfernt nur die bestätigte Person, nie jemanden, der inzwischen dazukam. */
+function aktion_abloesen(): void
+{
+    $t = termineLaden('id = ?', [zahl($_POST, 'id')])[0] ?? nichtGefunden();
+    $aufgabe = rohwerte(['aufgabe'])['aufgabe'];
+    $ich = meinTrainer();
+    if ($t['geschlossen'] || !isset(AUFGABEN[$aufgabe]) || !$ich || !$ich['aktiv']) {
+        meldung('Das geht nicht', 'Der Termin ist geschlossen, oder die Auswahl gibt es nicht mehr.', 422);
+        return;
+    }
+    $leute = $t['besetzung'][$aufgabe];
+    $weg = zahl($_POST, 'besetzung_id');
+    if (!$weg && $leute && !in_array($ich['id'], array_column($leute, 'trainer_id'), true)) {
+        seite('trainer_abloesen', 'Ablösen', ['t' => $t, 'aufgabe' => $aufgabe, 'nr' => max(1, zahl($_POST, 'seite'))]);
+        return;
+    }
+    db()->beginTransaction();
+    abfrage('DELETE FROM tp_besetzung WHERE id = ? AND termin_id = ? AND aufgabe = ? AND trainer_id <> ?', [$weg, $t['id'], $aufgabe, $ich['id']]);
+    abfrage('INSERT INTO tp_besetzung (termin_id, trainer_id, aufgabe) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE id = id', [$t['id'], $ich['id'], $aufgabe]);
+    db()->commit();
     zurueckZumTermin($t['id'], 'besetzt');
 }
 

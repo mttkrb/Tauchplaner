@@ -22,7 +22,7 @@ g.sende('passwort', bereich='trainer', setup_code=CODE, passwort=TRAINER_PW); ok
 
 # ---------- Rechte ----------
 SEITEN = ['training', 'training_archiv', 'verwalten', 'termin&id=1', 'termin_neu', 'termin_aendern&id=1', 'urlaub', 'trainer', 'trainer_aendern&id=1', 'zeiten', 'zeit', 'farben', 'farbstil', 'csv', 'kalenderimport']
-AKTIONEN = ['ich', 'ansicht', 'besetzen', 'freigeben', 'termin', 'termin_loeschen', 'urlaub', 'urlaub_loeschen', 'trainer', 'trainer_loeschen', 'zeit', 'zeit_loeschen', 'serie', 'farben', 'kalenderimport']
+AKTIONEN = ['ich', 'ansicht', 'besetzen', 'abloesen', 'freigeben', 'termin', 'termin_loeschen', 'urlaub', 'urlaub_loeschen', 'trainer', 'trainer_loeschen', 'zeit', 'zeit_loeschen', 'serie', 'farben', 'kalenderimport']
 quelle = open('../planung/app/training.php', encoding='utf-8').read()
 liste = lambda name: re.findall(r"'(\w+)'", re.search(name + r' = \[(.*?)\];', quelle, re.S).group(1))
 ok(sorted(liste('SEITEN_TRAINER')) == sorted(s.split('&')[0] for s in SEITEN) and sorted(liste('AKTIONEN_TRAINER')) == sorted(AKTIONEN), 'Der Rechtetest kennt alle Seiten und Aktionen')
@@ -64,6 +64,22 @@ s = t.sende('besetzen', id=erster, aufgabe='geraet', seite=1)
 ok(s.count('>Offen<') == 14 and s.count('Ich übernehme</button>') == 14 and 'Eingetragen.' in s, '„Ich übernehme“ aus der Liste')
 t.sende('besetzen', id=erster, aufgabe='geraet'); ok(zaehle('tp_besetzung') == 1, 'Doppelt antippen trägt nur einmal ein')
 s = t.sende('besetzen', id=erster, aufgabe='geraet', trainer_id=B); ok('Änne Beispiel' in s and 'Björn' in s, 'Mehrere Personen je Aufgabe, auch andere eintragen')
+ok(s.count('Austragen</button>') == 0 and t.hole('?s=training').count('Austragen</button>') == 1, '„Austragen“ nur beim eigenen Eintrag')
+meins = re.search(r'name="besetzung_id" value="(\d+)"', t.roh).group(1)
+s = t.sende('freigeben', id=erster, besetzung_id=meins, seite=1)
+ok('s=training&seite=1' in t.url and s.count('Ich übernehme</button>') == 14 and sql('SELECT GROUP_CONCAT(trainer_id) FROM tp_besetzung') == B, 'Austragen aus der Übersicht, andere Einträge bleiben')
+t.sende('besetzen', id=erster, aufgabe='geraet', trainer_id=C)
+wer = lambda: sql(f"SELECT GROUP_CONCAT(trainer_id ORDER BY trainer_id) FROM tp_besetzung WHERE termin_id={erster} AND aufgabe='geraet'")
+s = t.hole('?s=training'); ok(s.count('>Ablösen</button>') == 1 and s.count('>Dazu</button>') == 1 and s.count('Ich übernehme</button>') == 14, 'Bei besetzter Aufgabe stehen „Ablösen“ und „Dazu“')
+s = t.sende('abloesen', id=erster, aufgabe='geraet', seite=1)
+ok('Wen löst du ab?' in s and 'Björn <i>Muster</i> ablösen' in s and 'Cem Probe ablösen' in s and wer() == f'{B},{C}', 'Ablösen fragt erst nach')
+weg = sql(f'SELECT id FROM tp_besetzung WHERE trainer_id={B}')
+s = t.sende('abloesen', id=erster, aufgabe='geraet', besetzung_id=weg, seite=1); ok(wer() == f'{A},{C}' and 's=training&seite=1' in t.url, 'Ablösen ersetzt nur die bestätigte Person')
+t.sende('abloesen', id=erster, aufgabe='geraet', besetzung_id=weg); ok(wer() == f'{A},{C}', 'Zweimal abgeschickt ändert nichts mehr')
+andere = sql(f'SELECT id FROM tp_besetzung WHERE trainer_id={C}')
+t.sende('abloesen', id=erster, aufgabe='apnoe', besetzung_id=andere); ok(wer() == f'{A},{C}', 'Ablösen entfernt niemanden aus einer anderen Aufgabe')
+sql(f"DELETE FROM tp_besetzung WHERE trainer_id={C} OR aufgabe='apnoe'")
+t.sende('besetzen', id=erster, aufgabe='geraet', trainer_id=B)
 t.sende('besetzen', id=erster, aufgabe='quatsch', trainer_id=B); ok(t.status == 422, 'Unbekannte Aufgabe wird abgelehnt')
 bid = sql(f'SELECT id FROM tp_besetzung WHERE trainer_id={B}')
 t.sende('freigeben', id=erster, besetzung_id=bid); ok(zaehle('tp_besetzung') == 1, 'Eintrag entfernen')
@@ -71,6 +87,8 @@ t.sende('freigeben', id=erster, besetzung_id=bid); ok(zaehle('tp_besetzung') == 
 s = t.sende('ansicht', liste=1, seite=1); ok('<body class="breit">' in s and 'Als Karten anzeigen' in s and 'class="breit"' in t.hole('?s=training_archiv'), 'Listenansicht einschalten, das Gerät merkt sie sich')
 ok('class="breit"' not in t.hole('?s=urlaub') and 'class="breit"' not in Geraet().hole(), 'Listenansicht gilt nur für die Termine')
 ok('class="breit"' not in t.sende('ansicht', seite=1) and 'Als Liste anzeigen' in t.hole('?s=training'), 'Zurück zu den Karten')
+
+ok('<div data-aktuell>' in t.hole('?s=training') and "connect-src 'self'" in t.kopf['Content-Security-Policy'] and 'data-aktuell' not in t.hole('?s=training_archiv'), 'Übersicht darf sich selbst aktualisieren, das Archiv nicht')
 
 # ---------- Urlaub ----------
 datum = sql(f'SELECT datum FROM tp_termin WHERE id={erster}')

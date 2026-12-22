@@ -163,7 +163,10 @@ h1.balken::after { content: none; }
 .aufgaben { list-style: none; margin: 0; padding: 0 1rem; }
 .aufgaben li, .mitknopf { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem 0; }
 .aufgaben li + li { border-top: 1px solid var(--linie); }
-.aufgaben li > div, .mitknopf > span { min-width: 0; }
+.aufgaben li { flex-wrap: wrap; gap: .25rem .75rem; }
+.wer-macht { flex: 1 1 auto; }
+.wer-macht, .mitknopf > span { min-width: 0; }
+.knoepfe { display: flex; gap: .5rem; }
 .aufgaben form, .mitknopf form { flex: none; }
 .aufgaben .knopf, .mitknopf .knopf { padding: .25rem .625rem; min-height: 44px; font-size: .75rem; }
 .aufgabe { display: block; color: var(--leise); font-size: .875rem; }
@@ -181,8 +184,6 @@ span.marker, em.marker { display: inline-block; padding: 0 .5rem; border-radius:
   .breit .aufgaben { grid-column: 2; grid-row: 1 / span 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; }
   .breit .aufgaben li { padding: .375rem .75rem; border-left: 1px solid var(--linie); }
   .breit .aufgaben li + li { border-top: 0; }
-  .breit .aufgaben li { flex-wrap: wrap; gap: .25rem .75rem; }
-  .breit .aufgaben li > div { flex: 1 1 auto; }
 }
 .alslink.dunkel { color: var(--leise); font-size: 1rem; }
 .wer { margin-bottom: 1.5rem; }
