@@ -1,0 +1,12 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# app/ sperren (zusätzlich zu app/.htaccess)
+RewriteRule ^app(/|$) - [F,L]
+
+# HTTPS erzwingen
+RewriteCond %{HTTPS} !=on
+RewriteCond %{SERVER_PORT} !=443
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]

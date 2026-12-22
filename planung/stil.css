@@ -1,0 +1,184 @@
+/* Angelehnt an die Homepage des Vereins: weiß, dunkelgrau, Georgia und Verdana, Petrol aus dem Logo.
+   Schriftgrößen und Kontraste sind fürs Handy bewusst größer als dort. */
+:root {
+  --dunkel: #3b3b3b;
+  --petrol: #00607d;
+  --flach: #e6f0f3;
+  --text: #313131;
+  --leise: #5a5a5a;
+  --linie: #d5d8da;
+  --rand: #7a7a7a;
+  --gruen: #17693b;
+  --rot: #a82a1c;
+  --serif: Georgia, "Noto Serif", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--text);
+  font: 1rem/1.55 Verdana, Geneva, sans-serif;
+  overflow-wrap: break-word;
+}
+.spalte { width: 100%; max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+a { color: var(--leise); text-underline-offset: 2px; }
+a:hover { color: var(--petrol); }
+:focus-visible { outline: 3px solid #e08a00; outline-offset: 2px; }
+
+.kopf { border-top: 5px solid var(--leise); border-bottom: 1px solid #e8e8e8; box-shadow: 0 2px 2px rgb(102 102 102 / 8%); }
+.kopf a { color: var(--text); text-decoration: none; display: inline-flex; min-height: 44px; }
+.marke { align-items: center; flex-wrap: wrap; gap: .25rem .75rem; padding: .75rem 0 .25rem; }
+.marke img { display: block; width: auto; max-width: 100%; }
+.marke span { font: 400 1.25rem/1.25 var(--serif); }
+.marke strong { font: 400 1.25rem/1.25 var(--serif); }
+.kopf nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.kopf nav a { align-items: center; min-width: 44px; font-size: .8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.kopf nav a:hover { color: var(--petrol); text-decoration: underline; }
+
+main.spalte { flex: 1; padding-top: 1.75rem; padding-bottom: 2rem; }
+h1, h2 { font-family: var(--serif); font-weight: 400; }
+h1 { font-size: 1.875rem; line-height: 1.2; margin: 0 0 1.25rem; }
+h1::after { content: ""; display: block; width: 24px; height: 2px; margin-top: .75rem; background: var(--text); }
+h2 { font-size: 1.375rem; line-height: 1.3; margin: 0 0 .75rem; }
+h3 { font-size: 1rem; margin: 1rem 0 .25rem; }
+p { margin: 0 0 1rem; }
+section { margin-top: 2rem; }
+
+.karten, .namen, .liste { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.karte { position: relative; background: #fff; border: 1px solid var(--linie); border-radius: 2px; padding: 1rem; margin-bottom: 1rem; }
+.karte:hover { border-color: var(--petrol); }
+.karte h2 { font-size: 1.5rem; margin: .25rem 0; }
+.karte h2 a { color: inherit; text-decoration: none; }
+.karte h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 2px; }
+.karte p { margin: .25rem 0 0; }
+.karte.abgesagt h2, .karte.abgesagt .wann { text-decoration: line-through; }
+.karte .wann, .wann { margin: 0; color: var(--petrol); font-weight: 600; font-size: .9375rem; }
+.wann.gross { font-size: 1rem; margin-bottom: .5rem; }
+.karte .marker { display: table; margin-top: .5rem; padding: .125rem .5rem; border-radius: 2px; font-size: .9375rem; font-weight: 600; }
+.marker.rot { background: var(--rot); color: #fff; }
+.marker.gelb { background: #ffe39a; color: #3d2b00; }
+.marker.blau { background: var(--flach); color: var(--text); }
+
+dl { margin: 0; }
+dt { color: var(--leise); font-size: .9375rem; margin-top: .75rem; }
+dd { margin: 0; }
+.tipp { display: inline-flex; align-items: center; min-height: 44px; }
+
+.hinweis { background: var(--flach); border-radius: 2px; padding: .75rem 1rem; }
+.hinweis.gut { background: #d5eedd; }
+.hinweis.schlecht { background: #fbdcd7; }
+.hinweis.warnung { background: #ffe39a; }
+
+.feld { background: #fff; border: 1px solid var(--linie); border-radius: 2px; padding: 1rem; }
+label { display: block; margin-bottom: 1rem; font-weight: 600; }
+small { display: block; font-weight: 400; font-size: .9375rem; color: var(--leise); margin-top: .25rem; }
+input:not([type=radio], [type=checkbox], [type=color]), textarea, select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: .25rem;
+  padding: .625rem .75rem;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--rand);
+  border-radius: 2px;
+}
+.paar { display: grid; grid-template-columns: 3fr 2fr; gap: .75rem; }
+.paar.gleich { grid-template-columns: 1fr 1fr; }
+.paar label { min-width: 0; }
+
+.wahl { border: 0; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.wahl legend { font-weight: 600; padding: 0; margin-bottom: .25rem; }
+.wahl label { position: relative; margin: 0; }
+.wahl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wahl span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: .25rem;
+  text-align: center;
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  border: 1px solid var(--rand);
+  border-radius: 2px;
+}
+.wahl :checked + span { color: #fff; background: var(--dunkel); border-color: var(--dunkel); text-decoration: underline; text-underline-offset: 4px; }
+.wahl .ja :checked + span { background: var(--gruen); border-color: var(--gruen); }
+.wahl :focus-visible + span { outline: 3px solid #e08a00; outline-offset: 2px; }
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .5rem 1.25rem;
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: var(--dunkel);
+  border: 2px solid var(--dunkel);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.knopf:hover { color: #fff; background: var(--petrol); border-color: var(--petrol); }
+.knopf.zweit { color: var(--dunkel); background: #fff; }
+.knopf.zweit:hover { color: #fff; background: var(--dunkel); border-color: var(--dunkel); }
+.knopf.rot { background: var(--rot); border-color: var(--rot); }
+.reihe { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+
+.namen li { padding: .5rem 0; border-bottom: 1px solid var(--linie); }
+
+summary { min-height: 44px; padding: .625rem 0; font-weight: 600; cursor: pointer; }
+details .knopf { margin-top: .5rem; }
+
+.fuss { background: #242424; color: #fff; }
+.fuss .spalte { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-top: .75rem; padding-bottom: .75rem; }
+.fuss a, .alslink { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font: inherit; font-size: .875rem; color: #fff; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.fuss a:hover, .alslink:hover { color: #fff; text-decoration-thickness: 2px; }
+
+/* Trainerplanung. Die Farben der Balken kommen aus ?s=farbstil. */
+.liste li { border-bottom: 1px solid var(--linie); }
+.liste .tipp { width: 100%; padding: .375rem 0; }
+.termin { border: 1px solid var(--linie); border-radius: 2px; margin-bottom: 1.25rem; }
+.termin > p { margin: .75rem 1rem; }
+.balken { font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.45; margin: 0; padding: .625rem 1rem; }
+h1.balken { font-size: 1.125rem; margin-bottom: 1.25rem; }
+h1.balken::after { content: none; }
+.balken span { font-weight: 400; }
+.balken strong { text-transform: uppercase; letter-spacing: .06em; }
+.balken a { display: block; margin: -.625rem -1rem; padding: .625rem 1rem; color: inherit; }
+.aufgaben { list-style: none; margin: 0; padding: 0 1rem; }
+.aufgaben li, .mitknopf { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem 0; }
+.aufgaben li + li { border-top: 1px solid var(--linie); }
+.aufgaben li > div, .mitknopf > span { min-width: 0; }
+.aufgaben form, .mitknopf form { flex: none; }
+.aufgaben .knopf, .mitknopf .knopf { padding: .25rem .625rem; min-height: 44px; font-size: .75rem; }
+.aufgabe { display: block; color: var(--leise); font-size: .875rem; }
+.person { display: block; font-weight: 600; }
+span.marker, em.marker { display: inline-block; padding: 0 .5rem; border-radius: 2px; font: 600 .875rem/1.6 Verdana, Geneva, sans-serif; }
+.leise { color: var(--leise); font-size: .875rem; }
+.alslink.dunkel { color: var(--leise); font-size: 1rem; }
+.wer { margin-bottom: 1.5rem; }
+.haken { display: flex; align-items: center; min-height: 44px; gap: .75rem; }
+.haken input { width: 24px; height: 24px; flex: none; margin: 0; }
+.farbwahl { display: flex; align-items: stretch; gap: .75rem; margin-bottom: .5rem; }
+.farbwahl input { flex: none; width: 64px; height: 48px; padding: 2px; border: 1px solid var(--rand); border-radius: 2px; background: #fff; }
+.farbwahl .balken { flex: 1; }
+
+.lesetext h2 { margin-top: 2rem; }
+.lesetext li { margin-bottom: .5rem; }
+.lesetext table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+.lesetext th, .lesetext td { padding: .5rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linie); }

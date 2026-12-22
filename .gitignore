@@ -1,0 +1,33 @@
+# Zugangsdaten: nie einchecken
+planung/app/config.php
+config.php.*
+*.key
+*.pem
+# Schlüsseldatei des Google-Dienstkontos (im Projekt gibt es keine anderen JSON-Dateien)
+*.json
+
+# Vereinsspezifisches
+CLAUDE.local.md
+/planung/app/datenschutz.md
+/planung/logo.png
+
+# Echte Vereinsdaten: Excel-Dateien, Exporte, Datenbanksicherungen
+/import/
+*.xls
+*.xlsx
+*.ods
+*.csv
+*.sql
+*.sql.gz
+*.zip
+
+# Erzeugtes und Persönliches
+__pycache__/
+.claude/
+.idea/
+.vscode/
+*.log
+*.bak
+*.swp
+*~
+.DS_Store
