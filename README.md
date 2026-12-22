@@ -46,6 +46,8 @@ test/test.sh
 
 Das Skript startet Apache, PHP und MariaDB in Docker und prüft die App in einem Unterordner. Mit `test/test.sh behalten` läuft sie danach unter http://localhost:8480/anderer-ordner/ weiter.
 
+Auf GitHub laufen die Tests bei jedem Pull Request und jedem Push auf `main`. Semgrep und CodeQL suchen zusätzlich nach Sicherheitslücken, auch einmal pro Woche. Lücken in PHP, MariaDB oder Apache auf dem Server erkennen sie nicht.
+
 ## Aufbau
 
 | Pfad | Inhalt |

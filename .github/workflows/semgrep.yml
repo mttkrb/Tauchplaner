@@ -1,0 +1,31 @@
+name: Semgrep
+# Sucht im Code nach typischen Sicherheitslücken. Befunde stehen nur unter „Security“, nicht im öffentlichen Log.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1' # montags, die Regeln werden laufend ergänzt
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Dependabot und Forks dürfen keine Befunde hochladen.
+    if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: >
+          docker run --rm -v "$PWD:/src" -w /src
+          semgrep/semgrep:1.189.0@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
+          semgrep scan --quiet --metrics=off --config p/php --config p/security-audit --config p/secrets
+          --sarif-output=semgrep.sarif > /dev/null
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
