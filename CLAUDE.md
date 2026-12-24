@@ -11,13 +11,7 @@ Nicht alle Mitglieder haben ein Microsoft-Konto. Die Kommunikation läuft über 
 
 ## Stand
 
-Beide Bereiche und der Google-Kalender sind gebaut, der Probelauf steht aus. Änderungen am Datenbankschema brauchen eine Migration: `schemaAktualisieren` in `schema.php` läuft beim ersten Aufruf nach dem Hochladen, wenn `SCHEMA_VERSION` höher ist. `CREATE TABLE IF NOT EXISTS` ändert keine bestehenden Tabellen. Reihenfolge:
-
-1. Tauchtreffen bauen und testen
-2. Installation unter `/planung/`
-3. Probelauf mit drei oder vier Leuten, Excel bleibt so lange verbindlich
-4. Link in die WhatsApp-Community
-5. Trainerplanung ergänzen, ebenfalls mit Probelauf
+Beide Bereiche und der Google-Kalender sind live und ersetzen die Excel-Dateien, diese gelten nicht mehr. Änderungen am Datenbankschema brauchen eine Migration: `schemaAktualisieren` in `schema.php` läuft beim ersten Aufruf nach dem Hochladen, wenn `SCHEMA_VERSION` höher ist. `CREATE TABLE IF NOT EXISTS` ändert keine bestehenden Tabellen.
 
 ## Zielumgebung
 
@@ -170,10 +164,10 @@ PHPs eingebauter Webserver beachtet keine `.htaccess`. Die Sperre von `app/` dah
 
 Beim Nutzer nachfragen, nicht raten:
 
-1. **Datenschutzhinweis:** Text und Löschfristen in `planung/app/datenschutz.md` vom Vorstand freigeben lassen (vor dem Probelauf)
+1. **Datenschutzhinweis:** Text und Löschfristen in `planung/app/datenschutz.md` vom Vorstand freigeben lassen, falls noch nicht geschehen
 
 2. **Annahmen, noch nicht ausdrücklich bestätigt:**
-   - Jeder kann auch unter fremdem Namen zu- oder absagen, wie bisher in Excel
+   - Jeder kann auch unter fremdem Namen zu- oder absagen, wie früher in Excel
    - Neue Tauchtreffen anlegen braucht das Treffen-Passwort
    - Alle Trainer mit Passwort dürfen auch Termine, Trainerliste, Trainingszeiten und Farben ändern
    - Der Ordner heißt `planung`
