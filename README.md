@@ -60,3 +60,5 @@ Auf GitHub laufen die Tests bei jedem Pull Request und jedem Push auf `main`. Se
 ## Lizenz
 
 [PolyForm Noncommercial 1.0.0](LICENSE.md): Für nichtkommerzielle Zwecke darf die App frei genutzt, geändert und weitergegeben werden. Bei der Weitergabe müssen die Lizenz und die Zeile „Required Notice“ mit dem Namen mttkrb erhalten bleiben.
+
+Zusätzlich erlaubt der Rechteinhaber (mttkrb) allen Vereinen ohne Gewinnerzielungsabsicht, insbesondere Sport- und Tauchvereinen, die App nach denselben Bedingungen für ihren Vereinsbetrieb zu nutzen, zu ändern und weiterzugeben. Das gilt auch, wenn sie Beiträge oder Kursgebühren erheben.
