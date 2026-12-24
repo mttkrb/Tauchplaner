@@ -164,10 +164,9 @@ PHPs eingebauter Webserver beachtet keine `.htaccess`. Die Sperre von `app/` dah
 
 Beim Nutzer nachfragen, nicht raten:
 
-1. **Datenschutzhinweis:** Text und Löschfristen in `planung/app/datenschutz.md` vom Vorstand freigeben lassen, falls noch nicht geschehen
+**Annahmen, noch nicht ausdrücklich bestätigt:**
 
-2. **Annahmen, noch nicht ausdrücklich bestätigt:**
-   - Jeder kann auch unter fremdem Namen zu- oder absagen, wie früher in Excel
-   - Neue Tauchtreffen anlegen braucht das Treffen-Passwort
-   - Alle Trainer mit Passwort dürfen auch Termine, Trainerliste, Trainingszeiten und Farben ändern
-   - Der Ordner heißt `planung`
+- Jeder kann auch unter fremdem Namen zu- oder absagen, wie früher in Excel
+- Neue Tauchtreffen anlegen braucht das Treffen-Passwort
+- Alle Trainer mit Passwort dürfen auch Termine, Trainerliste, Trainingszeiten und Farben ändern
+- Der Ordner heißt `planung`
