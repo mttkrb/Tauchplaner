@@ -87,6 +87,12 @@ s = fremd.sende('antwort', id=tid, name='Jürgen', antwort='ja', kommentar='', b
 ok('2 dabei' in s, 'Bei Ja: Antwort von anderem Gerät ändern')
 s = fremd.sende('antwort', id=tid, name='Jürgen Zwei', zurueck=1)
 ok('zurückgezogen' in s and sql('SELECT COUNT(*) FROM tp_antwort') == '1', 'Zurückziehen')
+fremd.sende('antwort', id=tid, name='Störer', antwort='ja', kommentar='')
+aid = sql("SELECT id FROM tp_antwort WHERE name='Störer'")
+fremd.sende('antwort_loeschen', id=tid, antwort_id=aid)
+ok(fremd.status == 403 and 'Teilnehmer entfernen' not in fremd.hole(T) and sql('SELECT COUNT(*) FROM tp_antwort') == '2', 'Teilnehmer entfernen ohne Passwort wird abgelehnt')
+chef.sende('antwort_loeschen', id=0, antwort_id=aid); ok(sql('SELECT COUNT(*) FROM tp_antwort') == '2', 'Eintrag wird nur beim passenden Treffen entfernt')
+ok('Teilnehmer entfernen' in chef.hole(T) and 'Eintrag entfernt' in chef.sende('antwort_loeschen', id=tid, antwort_id=aid) and sql('SELECT name FROM tp_antwort') == 'Jürgen', 'Teilnehmer entfernen mit Passwort')
 fremd.sende('antwort', id=tid, name='Neu', antwort='quatsch'); ok(fremd.status == 422, 'Ungültige Antwort wird abgelehnt')
 ok('Deine Antwort: Dabei' in gast.hole(), 'Startseite zeigt eigene Antwort')
 

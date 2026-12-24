@@ -127,6 +127,18 @@ $kontakte = array_filter([$t['kontakt1'], $t['kontakt2']], fn($k) => $k !== '');
     <?= formular('kalender', ['id' => $t['id'], 'eintragen' => 0]) ?><button class="knopf zweit">Entfernen</button></form>
   </details>
 <?php endif ?>
+<?php if ($antworten): ?>
+  <details>
+    <summary>Teilnehmer entfernen</summary>
+    <p>Der Eintrag verschwindet samt Kommentar.</p>
+    <ul class="namen">
+<?php foreach ($antworten as $a): ?>
+      <li class="mitknopf"><span><strong><?= e($a['name']) ?></strong><br><?= e(ANTWORTEN[$a['antwort']]) ?></span>
+        <?= formular('antwort_loeschen', ['id' => $t['id'], 'antwort_id' => $a['id']]) ?><button class="knopf zweit" aria-label="<?= e($a['name']) ?> entfernen">Entfernen</button></form></li>
+<?php endforeach ?>
+    </ul>
+  </details>
+<?php endif ?>
 <?php if ($t['abgesagt']): ?>
   <?= formular('absagen', ['id' => $t['id'], 'abgesagt' => 0]) ?><button class="knopf zweit">Findet doch statt</button></form>
 <?php else: ?>

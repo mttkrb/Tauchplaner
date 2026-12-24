@@ -88,6 +88,7 @@ Felder: Datum, Zeit, See, Treffpunkt, Tauchgangsart (Freitext, bisher z. B. „D
 - Startseite: kommende Treffen als Karten, das nächste oben.
 - Abgelaufene Treffen wandern automatisch ins Archiv: 3 Stunden nach der Startzeit, als Konstante im Code. Ermittelt beim Abfragen, kein Cronjob.
 - Antworten: „Dabei“, „Vielleicht“, „Nicht dabei“, dazu ein kurzer Kommentar. Die Antwort lässt sich ändern und zurückziehen.
+- Wer mit dem Treffen-Passwort angemeldet ist, kann unter „Verwalten“ einzelne Teilnehmer entfernen, auch bei vergangenen und abgesagten Treffen.
 - Anzeige, wer kommt und wie viele es sind
 - Hinweis bei nur einer Zusage. Vereinsregel: nie alleine.
 - Treffpunkt öffnet die Karten-App, Links in Notizen sind anklickbar

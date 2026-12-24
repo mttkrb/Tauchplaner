@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 const SEITEN_TREFFEN = ['neu', 'bearbeiten', 'kalender', 'vorlagen', 'vorlage'];
 const AKTIONEN_OFFEN = ['name', 'antwort', 'anmelden', 'abmelden', 'passwort'];
-const AKTIONEN_TREFFEN = ['treffen', 'absagen', 'loeschen', 'kalender', 'vorlage', 'vorlage_loeschen'];
+const AKTIONEN_TREFFEN = ['treffen', 'absagen', 'loeschen', 'antwort_loeschen', 'kalender', 'vorlage', 'vorlage_loeschen'];
 
 // ---------- Seiten (GET) ----------
 
@@ -398,6 +398,13 @@ function aktion_loeschen(): void
     }
     abfrage('DELETE FROM tp_treffen WHERE id = ?', [$t['id']]);
     weiter(['ok' => 'geloescht']);
+}
+
+function aktion_antwort_loeschen(): void
+{
+    $id = zahl($_POST, 'id');
+    abfrage('DELETE FROM tp_antwort WHERE id = ? AND treffen_id = ?', [zahl($_POST, 'antwort_id'), $id]);
+    weiter(['s' => 'treffen', 'id' => $id, 'ok' => 'freigegeben']);
 }
 
 /** Änderungen nur übertragen, wenn das Treffen schon für den Kalender bestätigt wurde. */
