@@ -56,3 +56,7 @@ Auf GitHub laufen die Tests bei jedem Pull Request und jedem Push auf `main`. Se
 | `planung/app/` | Programmcode, Vorlagen und Konfiguration, für Browser gesperrt |
 | `test/` | Tests |
 | `CLAUDE.md` | Anforderungen und technische Vorgaben |
+
+## Lizenz
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): Für nichtkommerzielle Zwecke darf die App frei genutzt, geändert und weitergegeben werden. Bei der Weitergabe müssen die Lizenz und die Zeile „Required Notice“ mit dem Namen mttkrb erhalten bleiben.
