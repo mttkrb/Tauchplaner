@@ -54,12 +54,12 @@ INSTALLATION.md
 
 ## Zugang und Rechte
 
-Es gibt keine Benutzerkonten und keine persönlichen Links.
+Es gibt keine Benutzerkonten und keine persönlichen Links. Die Rechte sind so mit dem Nutzer abgestimmt:
 
 | Bereich | Ansehen | Eintragen | Anlegen, ändern, absagen, löschen |
 |---|---|---|---|
 | Tauchtreffen | alle | alle, nur mit Namen | Treffen-Passwort |
-| Trainerplanung | Trainer-Passwort | Trainer-Passwort | Trainer-Passwort |
+| Trainerplanung, auch Trainerliste, Trainingszeiten und Farben | Trainer-Passwort | Trainer-Passwort | Trainer-Passwort |
 
 - Zwei getrennte, bewusst einfache Passwörter. Sie werden bei der Einrichtung festgelegt und nur als Hash gespeichert.
 - Neue Seiten und Aktionen der Trainerplanung immer in `SEITEN_TRAINER` und `AKTIONEN_TRAINER` eintragen, daran hängt die Zugriffsprüfung.
@@ -72,7 +72,7 @@ Es gibt keine Benutzerkonten und keine persönlichen Links.
 
 Taucher und Trainer sind vollständig getrennt: eigene Tabellen, eigene Cookies, keine Verknüpfung, kein Abgleich.
 
-- **Taucher:** Der Name ist Freitext und steht direkt an der Antwort. Es gibt keine Taucherliste. Steht der Name bei diesem Treffen schon, fragt die App: „Bist du das?“ Bei Ja wird die Antwort geändert, bei Nein soll der Nachname ergänzt werden.
+- **Taucher:** Der Name ist Freitext und steht direkt an der Antwort. Es gibt keine Taucherliste. Steht der Name bei diesem Treffen schon, fragt die App: „Bist du das?“ Bei Ja wird die Antwort geändert, bei Nein soll der Nachname ergänzt werden. Jeder kann auch unter fremdem Namen zu- oder absagen, das ist so gewollt.
 - **Trainer:** Zentrale Liste im Trainerbereich zum Anlegen, Umbenennen, Deaktivieren und Löschen. Überall sonst wird ein Trainer nur ausgewählt, nie frei eingetippt. Umbenennen wirkt überall. Deaktivierte sind nicht mehr wählbar, bleiben aber an alten Terminen stehen. Löschen entfernt auch Einträge und Urlaube, vorher nachfragen.
 
 ## Bereich 1: Tauchtreffen
@@ -159,14 +159,3 @@ PHPs eingebauter Webserver beachtet keine `.htaccess`. Die Sperre von `app/` dah
 - In WordPress darf es keine Seite mit der Adresse `/planung/` geben
 - Den Ordner in Cache- und Sicherheits-Plugins ausnehmen
 - Ordner und zweite Datenbank ins Backup aufnehmen. WordPress-Backup-Plugins sichern die zweite Datenbank meist nicht. Wie lange der Hoster Sicherungen aufbewahrt, steht im Datenschutzhinweis: Werden eigene Backups länger aufbewahrt, dort anpassen.
-
-## Offene Punkte
-
-Beim Nutzer nachfragen, nicht raten:
-
-**Annahmen, noch nicht ausdrücklich bestätigt:**
-
-- Jeder kann auch unter fremdem Namen zu- oder absagen, wie früher in Excel
-- Neue Tauchtreffen anlegen braucht das Treffen-Passwort
-- Alle Trainer mit Passwort dürfen auch Termine, Trainerliste, Trainingszeiten und Farben ändern
-- Der Ordner heißt `planung`
